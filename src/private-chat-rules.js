@@ -60,7 +60,12 @@ function streetKeys(streets) {
 function strongSignal({ name, texts, keys }) {
   const t = (texts || []).join('\n').replace(/״/g, '"');
   const n = String(name || '').replace(/״/g, '"');
-  const hit = (keys || []).find((k) => t.includes(k.key) || n.includes(k.key));
+  // Amir 2026-12-03 (גלעד tied to הגלעד 5): a street that is also the contact's own name says nothing
+  // about a property, and a street counts only as a word of its own ("בהגלעד" yes, "גלעדי" no).
+  const own = new Set((n.match(/[א-ת]+/g) || []).map((w) => w.replace(/^ה/, '')));
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const heard = (key, text) => new RegExp('(?<![א-ת])[הבלמוש]{0,2}' + esc(key) + '(?![א-ת])').test(text);
+  const hit = (keys || []).find((k) => !own.has(k.key) && (heard(k.key, t) || heard(k.key, n)));
   if (hit) return { reason: `נכס: ${hit.street}`, property: hit.street };
   const visit = VISIT_RE.test(t) ? 'ביקור' : VISIT_WORDS.find((w) => t.includes(w));
   if (visit) return { reason: 'תיאום ביקור', property: null, match: visit };

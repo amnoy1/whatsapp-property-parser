@@ -116,6 +116,8 @@ test('verdict: malformed output means "not real estate"; unknown kind -> other; 
 
 test('next step (2026-10-30): not relevant / a dated step / nothing; bad dates and types are cleaned', () => {
   assert.deepEqual(parseNext({ kind: 'not_relevant', title: 'x' }), { kind: 'not_relevant' });
+  // Amir 2026-12-08 (אור סלע): documents are their own step, not an alternative.
+  assert.equal(parseNext({ kind: 'step', type: 'send_documents', title: 'לשלוח תשריטים' }).type, 'send_documents');
   assert.deepEqual(parseNext({ kind: 'step', type: 'schedule_visit', title: 'ביקור בנלקין', due_date: '2026-11-01', due_time: '17:00' }),
     { kind: 'step', type: 'schedule_visit', title: 'ביקור בנלקין', due_date: '2026-11-01', due_time: '17:00' });
   assert.deepEqual(parseNext({ kind: 'step', type: 'fly', due_date: 'ביום ראשון', due_time: '17:00' }),

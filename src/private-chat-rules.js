@@ -119,7 +119,7 @@ function transcript(msgs, name, { maxMsgs = 30, maxChars = 6000 } = {}) {
 }
 
 const KINDS = ['buyer', 'seller', 'broker', 'other'];
-const STEP_TYPES = ['call', 'schedule_visit', 'send_alternative', 'answer_question', 'other'];
+const STEP_TYPES = ['call', 'schedule_visit', 'send_alternative', 'send_documents', 'answer_question', 'other'];
 
 // Amir 2026-10-30: a chat/call on a lead moves its next step (nir-buyers-agent
 // lib/scan-steps.js applies it). Model output -> {kind:'step'|'not_relevant', ...} or null.

@@ -133,7 +133,7 @@ const ACCURACY_RULE = `דיוק (כל מילה חשובה לאמיר, הוא פ�
 
 const nextRule = () => `next = הצעד הבא של אמיר מול הליד, לפי ההודעות החדשות בלבד:
 - {"kind": "not_relevant"} אם הליד הפסיק לחפש, לא מעוניין בכלל, לא רלוונטי לו כרגע או קנה במקום אחר. ירידה מנכס אחד כשהוא עדיין מחפש = step, לא not_relevant.
-- {"kind": "step", "type": "call"|"schedule_visit"|"send_alternative"|"answer_question"|"other", "title": "עד 6 מילים", "due_date": "YYYY-MM-DD" או null, "due_time": "HH:MM" או null} אם נקבע או התבקש משהו חדש (ביקור, לחזור אליו, לשלוח חומר, לענות על שאלה). תאריך ושעה רק אם נאמרו במפורש. היום: ${todayIsrael()}.
+- {"kind": "step", "type": "call"|"schedule_visit"|"send_alternative"|"send_documents"|"answer_question"|"other", "title": "עד 6 מילים", "due_date": "YYYY-MM-DD" או null, "due_time": "HH:MM" או null} אם נקבע או התבקש משהו חדש (ביקור, לחזור אליו, לשלוח חומר, לענות על שאלה). send_alternative רק להציע נכסים אחרים; לשלוח מסמכים, תשריטים, הדמיות, היתרים, הסכם, תמונות או פרטים = send_documents. תאריך ושעה רק אם נאמרו במפורש. היום: ${todayIsrael()}.
 - לא ברור מההודעות מה נקבע = {"kind": "none"}, לא צעד (הסיכום כבר אומר שלא ברור).
 - {"kind": "none"} אם אין צעד חדש.`;
 
